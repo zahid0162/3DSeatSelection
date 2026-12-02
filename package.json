@@ -13,7 +13,8 @@
       "import": "./dist-lib/flight-seat-picker.es.js",
       "require": "./dist-lib/flight-seat-picker.umd.js"
     },
-    "./dist/style.css": "./dist-lib/style.css"
+    "./dist/style.css": "./dist-lib/style.css",
+    "./style.css": "./dist-lib/style.css"
   },
   "files": [
     "dist-lib",
