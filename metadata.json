@@ -1,0 +1,8 @@
+{
+  "name": "FlightSeatPicker 3D",
+  "description": "Interactive 3D airplane cabin seat selection library built with Three.js, WebGL, and framework-independent Vanilla JavaScript.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

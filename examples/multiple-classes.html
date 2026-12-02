@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>4-Class Widebody (Boeing 777-300ER) — FlightSeatPicker 3D</title>
+    <link rel="stylesheet" href="../dist-lib/style.css" />
+    <style>
+      body {
+        margin: 0;
+        background: #0f172a;
+        padding: 20px;
+      }
+      #seat-picker {
+        width: 100%;
+        height: 720px;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="seat-picker"></div>
+    <script type="module">
+      import FlightSeatPicker from '../dist-lib/flight-seat-picker.es.js';
+
+      new FlightSeatPicker({
+        container: '#seat-picker',
+        flight: {
+          number: 'JL005',
+          airline: 'Pacific Wings',
+          departure: 'JFK',
+          arrival: 'HND',
+          departureCity: 'New York',
+          arrivalCity: 'Tokyo',
+          departureTime: '13:25',
+          arrivalTime: '16:40+1',
+          duration: '14h 15m',
+          aircraft: 'Boeing 777-300ER',
+        },
+        aircraft: { preset: 'boeing-777-300er' },
+        passengers: { count: 3 },
+        seats: [
+          { id: '1A', row: 1, column: 'A', status: 'booked' },
+          { id: '4D', row: 4, column: 'D', status: 'occupied' },
+          { id: '14A', row: 14, column: 'A', status: 'premium', price: 320 },
+          { id: '24A', row: 24, column: 'A', status: 'exit-row', price: 340 },
+        ],
+      });
+    </script>
+  </body>
+</html>

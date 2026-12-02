@@ -1,0 +1,828 @@
+/* FlightSeatPicker Scoped Stylesheet (.fsp-root)
+ * Designed for zero conflict with parent websites (works in both Shadow DOM and Light DOM).
+ */
+
+.fsp-root {
+  --fsp-font-display: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --fsp-font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --fsp-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --fsp-bg: #070d19;
+  --fsp-surface: rgba(11, 18, 33, 0.92);
+  --fsp-surface-elevated: rgba(17, 26, 46, 0.96);
+  --fsp-border: rgba(148, 163, 184, 0.2);
+  --fsp-text: #f1f5f9;
+  --fsp-text-muted: #94a3b8;
+  --fsp-accent: #0ea5e9;
+  --fsp-accent-hover: #0284c7;
+  --fsp-accent-contrast: #ffffff;
+  --fsp-danger: #ef4444;
+  --fsp-success: #22c55e;
+  --fsp-shadow: 0 18px 42px -12px rgba(2, 6, 23, 0.7);
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  overflow: hidden;
+  font-family: var(--fsp-font-sans);
+  color: var(--fsp-text);
+  background: var(--fsp-bg);
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fsp-root[data-theme='light'] {
+  --fsp-bg: #dbeafe;
+  --fsp-surface: rgba(255, 255, 255, 0.94);
+  --fsp-surface-elevated: rgba(248, 250, 252, 0.98);
+  --fsp-border: rgba(15, 23, 42, 0.14);
+  --fsp-text: #0f172a;
+  --fsp-text-muted: #475569;
+  --fsp-accent: #0284c7;
+  --fsp-accent-hover: #0369a1;
+  --fsp-accent-contrast: #ffffff;
+  --fsp-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.18);
+}
+
+.fsp-root *,
+.fsp-root *::before,
+.fsp-root *::after {
+  box-sizing: border-box;
+}
+
+.fsp-root.fsp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  width: 100vw;
+  height: 100vh;
+}
+
+.fsp-root.fsp-hidden {
+  display: none;
+}
+
+/* Canvas mount fills container without scrollbars */
+.fsp-canvas-mount {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.fsp-canvas-mount:active {
+  cursor: grabbing;
+}
+
+.fsp-canvas-mount.fsp-pointer {
+  cursor: pointer;
+}
+
+/* Top Flight Bar */
+.fsp-topbar {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: var(--fsp-surface);
+  border: 1px solid var(--fsp-border);
+  box-shadow: var(--fsp-shadow);
+  pointer-events: auto;
+}
+
+.fsp-flight-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.fsp-airline-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--fsp-accent);
+  color: var(--fsp-accent-contrast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fsp-font-display);
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.fsp-airline-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fsp-flight-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fsp-airline-name {
+  font-family: var(--fsp-font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--fsp-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fsp-flight-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--fsp-text-muted);
+  white-space: nowrap;
+}
+
+.fsp-mono {
+  font-family: var(--fsp-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Route Strip */
+.fsp-route {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.fsp-route-city {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+
+.fsp-route-city.fsp-align-right {
+  align-items: flex-end;
+}
+
+.fsp-airport-code {
+  font-family: var(--fsp-font-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--fsp-text);
+  white-space: nowrap;
+}
+
+.fsp-city-label {
+  font-size: 11px;
+  color: var(--fsp-text-muted);
+  white-space: nowrap;
+}
+
+.fsp-route-track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 96px;
+}
+
+.fsp-route-duration {
+  font-family: var(--fsp-font-mono);
+  font-size: 11px;
+  color: var(--fsp-text-muted);
+  white-space: nowrap;
+}
+
+.fsp-route-line {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background: var(--fsp-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fsp-route-plane {
+  background: var(--fsp-surface);
+  padding: 0 5px;
+  color: var(--fsp-accent);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.fsp-route-times {
+  font-family: var(--fsp-font-mono);
+  font-size: 11px;
+  color: var(--fsp-text-muted);
+  white-space: nowrap;
+}
+
+/* Header Action Buttons */
+.fsp-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.fsp-icon-btn {
+  height: 36px;
+  min-width: 36px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--fsp-border);
+  background: transparent;
+  color: var(--fsp-text);
+  font-family: var(--fsp-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.fsp-icon-btn:hover {
+  background: rgba(148, 163, 184, 0.14);
+}
+
+.fsp-icon-btn:focus-visible,
+.fsp-btn:focus-visible,
+.fsp-seg-btn:focus-visible {
+  outline: 2px solid var(--fsp-accent);
+  outline-offset: 2px;
+}
+
+.fsp-select {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--fsp-border);
+  background: var(--fsp-surface-elevated);
+  color: var(--fsp-text);
+  font-family: var(--fsp-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Floating Seat Inspector Card (appears only on seat click/focus) */
+.fsp-inspector {
+  position: absolute;
+  left: 16px;
+  bottom: 158px;
+  z-index: 22;
+  width: 288px;
+  max-width: calc(100vw - 32px);
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--fsp-surface-elevated);
+  border: 1px solid var(--fsp-border);
+  box-shadow: var(--fsp-shadow);
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1), transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fsp-inspector.fsp-open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.fsp-inspector-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.fsp-inspector-title {
+  font-family: var(--fsp-font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--fsp-text);
+  line-height: 1.15;
+}
+
+.fsp-inspector-sub {
+  font-size: 12px;
+  color: var(--fsp-text-muted);
+  margin-top: 2px;
+}
+
+.fsp-close-sm {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid var(--fsp-border);
+  background: transparent;
+  color: var(--fsp-text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.fsp-close-sm:hover {
+  color: var(--fsp-text);
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.fsp-inspector-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--fsp-border);
+  border-bottom: 1px solid var(--fsp-border);
+  margin-bottom: 10px;
+}
+
+.fsp-kv-label {
+  font-size: 11px;
+  color: var(--fsp-text-muted);
+}
+
+.fsp-kv-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fsp-text);
+  margin-top: 1px;
+}
+
+.fsp-status-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fsp-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.fsp-features-list {
+  margin: 0 0 12px 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 11.5px;
+  color: var(--fsp-text-muted);
+}
+
+.fsp-inspector-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Hover Tooltip */
+.fsp-tooltip {
+  position: absolute;
+  z-index: 30;
+  pointer-events: none;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--fsp-surface-elevated);
+  border: 1px solid var(--fsp-border);
+  box-shadow: var(--fsp-shadow);
+  font-size: 12px;
+  color: var(--fsp-text);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  white-space: nowrap;
+}
+
+.fsp-tooltip.fsp-visible {
+  opacity: 1;
+}
+
+.fsp-tooltip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fsp-tooltip-seat {
+  font-family: var(--fsp-font-display);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.fsp-tooltip-meta {
+  font-size: 11px;
+  color: var(--fsp-text-muted);
+  margin-top: 3px;
+}
+
+/* Collapsible Bottom Dock */
+.fsp-dock-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  width: min(1020px, calc(100vw - 28px));
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fsp-dock-wrap.fsp-collapsed {
+  transform: translateX(-50%) translateY(calc(100% - 34px));
+}
+
+.fsp-dock-toggle {
+  pointer-events: auto;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 10px 10px 0 0;
+  border: 1px solid var(--fsp-border);
+  border-bottom: none;
+  background: var(--fsp-surface);
+  color: var(--fsp-text-muted);
+  font-family: var(--fsp-font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fsp-dock-toggle:hover {
+  color: var(--fsp-text);
+}
+
+.fsp-dock {
+  pointer-events: auto;
+  width: 100%;
+  border-radius: 14px;
+  background: var(--fsp-surface);
+  border: 1px solid var(--fsp-border);
+  box-shadow: var(--fsp-shadow);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fsp-dock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.fsp-seg-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid var(--fsp-border);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.fsp-seg-btn {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--fsp-text-muted);
+  font-family: var(--fsp-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.fsp-seg-btn:hover {
+  color: var(--fsp-text);
+}
+
+.fsp-seg-btn.fsp-active {
+  background: var(--fsp-accent);
+  color: var(--fsp-accent-contrast);
+}
+
+.fsp-section-jumps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.fsp-jump-btn {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--fsp-border);
+  background: transparent;
+  color: var(--fsp-text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fsp-jump-btn:hover {
+  color: var(--fsp-text);
+  border-color: var(--fsp-accent);
+}
+
+.fsp-dock-divider {
+  height: 1px;
+  background: var(--fsp-border);
+  width: 100%;
+}
+
+.fsp-legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--fsp-text-muted);
+}
+
+.fsp-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.fsp-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.fsp-selected-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.fsp-seat-chip {
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: rgba(37, 99, 235, 0.16);
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  color: var(--fsp-text);
+  font-family: var(--fsp-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fsp-chip-remove {
+  border: none;
+  background: transparent;
+  color: var(--fsp-text-muted);
+  cursor: pointer;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.fsp-chip-remove:hover {
+  color: var(--fsp-danger);
+}
+
+.fsp-total-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.15;
+}
+
+.fsp-total-label {
+  font-size: 11px;
+  color: var(--fsp-text-muted);
+}
+
+.fsp-total-price {
+  font-family: var(--fsp-font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--fsp-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Primary & Secondary Buttons */
+.fsp-btn {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-family: var(--fsp-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 0.16s ease, opacity 0.16s ease, border-color 0.16s ease;
+}
+
+.fsp-btn-primary {
+  background: var(--fsp-accent);
+  color: var(--fsp-accent-contrast);
+}
+
+.fsp-btn-primary:hover:not(:disabled) {
+  background: var(--fsp-accent-hover);
+}
+
+.fsp-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.fsp-btn-secondary {
+  background: transparent;
+  border-color: var(--fsp-border);
+  color: var(--fsp-text);
+}
+
+.fsp-btn-secondary:hover:not(:disabled) {
+  background: rgba(148, 163, 184, 0.14);
+}
+
+/* Toast Notification */
+.fsp-toast {
+  position: absolute;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  z-index: 40;
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: var(--fsp-surface-elevated);
+  border: 1px solid var(--fsp-border);
+  box-shadow: var(--fsp-shadow);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fsp-text);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.fsp-toast.fsp-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.fsp-toast[data-kind='error'] {
+  border-color: rgba(239, 68, 68, 0.55);
+}
+
+/* Loading & WebGL Fallback States */
+.fsp-overlay-state {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  background: var(--fsp-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  gap: 12px;
+}
+
+.fsp-overlay-state.fsp-hidden {
+  display: none;
+}
+
+.fsp-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid var(--fsp-border);
+  border-top-color: var(--fsp-accent);
+  animation: fsp-spin 0.8s linear infinite;
+}
+
+@keyframes fsp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fsp-spinner {
+    animation: none;
+  }
+  .fsp-dock-wrap,
+  .fsp-inspector,
+  .fsp-toast {
+    transition: none;
+  }
+}
+
+/* Tablet & Mobile Responsive */
+@media (max-width: 880px) {
+  .fsp-topbar {
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .fsp-route {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 6px;
+    border-top: 1px solid var(--fsp-border);
+  }
+  .fsp-inspector {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    bottom: 185px;
+  }
+}
+
+@media (max-width: 560px) {
+  .fsp-icon-btn,
+  .fsp-btn,
+  .fsp-seg-btn {
+    min-height: 40px;
+  }
+  .fsp-dock-wrap {
+    width: calc(100vw - 16px);
+    bottom: 8px;
+  }
+  .fsp-dock {
+    padding: 10px 12px;
+  }
+  .fsp-legend {
+    gap: 8px;
+    font-size: 11px;
+  }
+  .fsp-summary {
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+  }
+}

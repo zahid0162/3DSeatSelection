@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Custom Aircraft & Royal Suite — FlightSeatPicker 3D</title>
+    <link rel="stylesheet" href="../dist-lib/style.css" />
+    <style>
+      body {
+        margin: 0;
+        background: #090d16;
+        color: #f8fafc;
+        font-family: system-ui, sans-serif;
+        padding: 20px;
+      }
+      #seat-picker {
+        width: 100%;
+        height: 700px;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Custom Aircraft & "Royal Suite" Configuration</h1>
+    <div id="seat-picker"></div>
+    <script type="module">
+      import FlightSeatPicker from '../dist-lib/flight-seat-picker.es.js';
+
+      new FlightSeatPicker({
+        container: '#seat-picker',
+        flight: {
+          number: 'EX900',
+          airline: 'Meridian Private',
+          departure: 'GVA',
+          arrival: 'DXB',
+          departureCity: 'Geneva',
+          arrivalCity: 'Dubai',
+          departureTime: '11:00',
+          arrivalTime: '19:45',
+          duration: '6h 45m',
+          aircraft: 'Executive 900 Custom',
+        },
+        aircraft: {
+          customConfiguration: {
+            id: 'executive-900',
+            manufacturer: 'AeroCustom',
+            model: 'Executive 900',
+            dimensions: {
+              fuselageLength: 4100,
+              fuselageRadius: 215,
+              cabinWidth: 390,
+              cabinHeight: 232,
+              wingSpan: 3800,
+            },
+            irregularRows: {
+              2: { missingSeats: ['B'], extraLegroom: true, legroom: '68 in' },
+              5: { exitRow: true, extraLegroom: true, legroom: '46 in' },
+            },
+          },
+        },
+        cabinClasses: [
+          {
+            id: 'royal-suite',
+            name: 'Royal Suite',
+            seatType: 'suite',
+            rows: 2,
+            arrangement: [1, 1],
+            seatLetters: ['A', 'K'],
+            seatWidth: 74,
+            seatHeight: 124,
+            rowSpacing: 170,
+            legroom: '82 in (Private Suite)',
+            price: 6200,
+            color: '#d4af37',
+            features: ['Private suite doors', 'Chauffeur transfer', '27" OLED screen'],
+          },
+          {
+            id: 'club-lounge',
+            name: 'Club Lounge',
+            seatType: 'recliner',
+            rows: 8,
+            arrangement: [2, 2],
+            seatLetters: ['A', 'C', 'D', 'F'],
+            seatWidth: 52,
+            seatHeight: 102,
+            rowSpacing: 105,
+            legroom: '44 in',
+            price: 1150,
+            color: '#0ea5e9',
+          },
+        ],
+        passengers: { count: 2 },
+        appearance: { theme: 'dark', background: 'sunset' },
+      });
+    </script>
+  </body>
+</html>

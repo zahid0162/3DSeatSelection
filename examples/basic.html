@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Basic Integration — FlightSeatPicker 3D</title>
+    <link rel="stylesheet" href="../dist-lib/style.css" />
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #0b1120;
+        color: #f1f5f9;
+        padding: 24px;
+      }
+      .shell {
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+      #seat-picker {
+        width: 100%;
+        height: 680px;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+      }
+      pre {
+        margin-top: 16px;
+        padding: 16px;
+        background: #020617;
+        border-radius: 12px;
+        overflow-x: auto;
+        font-size: 13px;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="shell">
+      <h1>Basic HTML Integration — Boeing 787-9 Dreamliner</h1>
+      <div id="seat-picker"></div>
+      <pre id="output">Select seats in 3D and click Confirm Seats to inspect JSON output...</pre>
+    </div>
+
+    <script type="module">
+      import FlightSeatPicker from '../dist-lib/flight-seat-picker.es.js';
+
+      const output = document.getElementById('output');
+      const picker = new FlightSeatPicker({
+        container: '#seat-picker',
+        flight: {
+          number: 'SV123',
+          airline: 'Saudi Airlines',
+          departure: 'RUH',
+          arrival: 'LHR',
+          departureCity: 'Riyadh',
+          arrivalCity: 'London',
+          departureTime: '02:15',
+          arrivalTime: '07:20',
+          duration: '7h 05m',
+          date: '15 Dec 2026',
+          aircraft: 'Boeing 787-9 Dreamliner',
+        },
+        aircraft: { preset: 'boeing-787' },
+        passengers: { count: 2, maxSeatsPerPassenger: 1 },
+        seats: [
+          { id: '12A', row: 12, column: 'A', status: 'available', price: 220 },
+          { id: '12B', row: 12, column: 'B', status: 'booked', price: 220 },
+          { id: '12C', row: 12, column: 'C', status: 'reserved', price: 220 },
+          { id: '2A', row: 2, column: 'A', status: 'premium', price: 1850 },
+        ],
+        callbacks: {
+          onSelectionChange: (seats) => {
+            output.textContent = JSON.stringify({ selectedSeats: seats }, null, 2);
+          },
+          onConfirm: (payload) => {
+            output.textContent = JSON.stringify(payload, null, 2);
+          },
+        },
+      });
+
+      window.picker = picker;
+    </script>
+  </body>
+</html>
